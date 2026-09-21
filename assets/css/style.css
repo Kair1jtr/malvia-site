@@ -69,7 +69,7 @@ button{font-family:inherit}
 .hero__logo{max-width:700px;width:100%;height:auto;margin:0 auto 30px}
 .hero__rule{width:80px;height:1px;margin:0 auto 25px;background:#e0e0e0}
 .hero__msg{margin:0 0 20px;font-size:clamp(24px,4vw,40px);letter-spacing:.1em;line-height:1.5;color:#fff}
-.hero__sub{margin:0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-bright)}
+.hero__sub{margin:0;font-size:clamp(13px,1.5vw,16px);letter-spacing:.16em;line-height:1.9;color:var(--gold-bright)}
 .hero__scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:3;text-align:center}
 .hero__scroll p{margin:0 0 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.8}
 .hero__arrow{width:24px;height:24px;margin:0 auto;opacity:.8;animation:bob 1.6s ease-in-out infinite}
