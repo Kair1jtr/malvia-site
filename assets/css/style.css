@@ -53,6 +53,14 @@ button{font-family:inherit}
 .ft__col a:hover{color:#A8CBD3}
 @media (max-width:749px){.ft{grid-template-columns:1fr;gap:40px;padding:64px 24px 56px}}
 
+/* ---------- ページ表示エフェクトの下地 ----------
+   layout.js がエフェクトを始めるまでの一瞬、紺で覆っておく（白いチラつき防止）。
+   JSが読み込めなかったときも、2.5秒後に自動で消えます。 */
+html::after{content:"";position:fixed;inset:0;z-index:9990;background:#062643;pointer-events:none;animation:fxCoverOut .5s ease 2.5s forwards}
+html.fx-ready::after{content:none}
+@keyframes fxCoverOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){html::after{content:none}}
+
 /* ---------- スクロール表示アニメーション ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .reveal.is-in{opacity:1;transform:none}

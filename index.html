@@ -3,79 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MALVIA — 日本で作り、日本から世界へ。</title>
-  <meta name="description" content="カリフォルニアの自由な空気と日本の靴づくりを融合したフットウェアブランド MALVIA。">
+  <title>MALVIA — Made in Japan. Born from the sea.</title>
+  <meta name="description" content="海を愛し、靴をつくり続けてきた男から生まれた、大人のためのライフスタイルブランド。">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
 
   <header id="site-header"></header>
 
-  <main>
-    <section class="hero">
-      <div class="hero__bg"><img src="assets/img/malvia-hero.png" alt="" width="1540" height="1021"></div>
-      <div class="hero__veil"></div>
-      <div class="hero__in">
-        <img class="hero__logo" src="assets/img/malvia-logo.png" alt="MALVIA" width="2400" height="960">
-        <div class="hero__rule"></div>
-        <p class="hero__msg">日本で作り、日本から世界へ。</p>
-        <p class="hero__sub">MALVIA — 確かなものづくりから生まれる、自由な一足。</p>
+  <main class="hm">
+
+    <!-- ① ファーストビュー -->
+    <section class="hm-hero" data-hero>
+      <div class="hm-hero__bg">
+        <img src="assets/img/home/hero-1.jpg" alt="" width="2000" height="1333">
       </div>
-      <div class="hero__scroll">
-        <p>SCROLL TO DISCOVER</p>
-        <div class="hero__arrow">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <div class="hm-hero__bg">
+        <img src="assets/img/home/hero-2.jpg" alt="" width="2000" height="1333" loading="lazy">
+      </div>
+      <div class="hm-hero__bg">
+        <img src="assets/img/home/hero-3.jpg" alt="" width="2000" height="1333" loading="lazy">
+      </div>
+      <div class="hm-hero__veil"></div>
+      <div class="hm-hero__in">
+        <img class="hm-hero__logo" src="assets/img/home/logo.png" alt="MALVIA" width="1200" height="480">
+      </div>
+      <div class="hm-hero__cue"></div>
+    </section>
+
+    <!-- ② MALVIAとは -->
+    <section class="hm-say">
+      <div class="hm-say__in">
+        <h2 class="hm-say__en">CALIFORNIA SPIRIT, JAPANESE CRAFT.</h2>
+        <p class="hm-say__jp">西海岸の自由を、<br>日本の技術で。</p>
+        <p class="hm-say__tx">カリフォルニアの自由な空気と日本の靴づくりを融合したフットウェアブランド</p>
+        <a class="hm-say__link" href="about.html">私たちについて</a>
+      </div>
+    </section>
+
+    <!-- ③ Collection -->
+    <section class="mv-col" id="collection">
+      <h2 class="mv-col__h">COLLECTIONS</h2>
+      <div class="mv-col__grid">
+
+        <a class="mv-card" href="products/malibu.html">
+          <div class="mv-card__media"><img src="assets/img/home/col-malibu.jpg" alt="MALIBU" loading="lazy"></div>
+          <div class="mv-card__body">
+            <h3 class="mv-card__t">MALIBU</h3>
+            <span class="mv-card__rule"></span>
+            <p class="mv-card__d">LOAFER.<br>Classic. Refined. Effortless.</p>
+          </div>
+        </a>
+
+        <a class="mv-card" href="products/venice.html">
+          <div class="mv-card__media"><img src="assets/img/home/col-venice.jpg" alt="VENICE" loading="lazy"></div>
+          <div class="mv-card__body">
+            <h3 class="mv-card__t">VENICE</h3>
+            <span class="mv-card__rule"></span>
+            <p class="mv-card__d">MOCCASIN.<br>Relaxed. Crafted. Free.</p>
+          </div>
+        </a>
+
+        <a class="mv-card" href="products/rincon.html">
+          <div class="mv-card__media"><img src="assets/img/home/col-rincon.jpg" alt="RINCON" loading="lazy"></div>
+          <div class="mv-card__body">
+            <h3 class="mv-card__t">RINCON</h3>
+            <span class="mv-card__rule"></span>
+            <p class="mv-card__d">BIT LOAFER.<br>Modern. Elegant. Distinctive.</p>
+          </div>
+        </a>
+
+      </div>
+      <p class="mv-col__hint">TAP TO VIEW DETAILS</p>
+    </section>
+
+    <!-- ④ The Craft -->
+    <section class="hm-craft">
+      <div class="hm-craft__in">
+        <h2 class="hm-craft__t">THE CRAFT</h2>
+        <div class="hm-craft__grid">
+
+          <div class="hm-craft__item">
+            <div class="hm-craft__media"><div class="hm-ph"><span>モカシン縫い</span></div></div>
+            <div class="hm-craft__body">
+              <h3 class="hm-craft__it">MOCCASIN</h3>
+              <span class="hm-craft__rule"></span>
+              <p class="hm-craft__cap">足を包む。</p>
+            </div>
+          </div>
+
+          <div class="hm-craft__item">
+            <div class="hm-craft__media"><div class="hm-ph"><span>革</span></div></div>
+            <div class="hm-craft__body">
+              <h3 class="hm-craft__it">LEATHER</h3>
+              <span class="hm-craft__rule"></span>
+              <p class="hm-craft__cap">育っていく。</p>
+            </div>
+          </div>
+
+          <div class="hm-craft__item">
+            <div class="hm-craft__media"><div class="hm-ph"><span>ソール</span></div></div>
+            <div class="hm-craft__body">
+              <h3 class="hm-craft__it">SOLE</h3>
+              <span class="hm-craft__rule"></span>
+              <p class="hm-craft__cap">張り替えられる。</p>
+            </div>
+          </div>
+
+          <div class="hm-craft__item">
+            <div class="hm-craft__media"><div class="hm-ph"><span>工房</span></div></div>
+            <div class="hm-craft__body">
+              <h3 class="hm-craft__it">JAPAN</h3>
+              <span class="hm-craft__rule"></span>
+              <p class="hm-craft__cap">職人の手で。</p>
+            </div>
+          </div>
+
+        </div>
+        <a class="hm-btn" href="about.html">Discover the craft</a>
+      </div>
+    </section>
+
+    <!-- ⑤ Lifestyle -->
+    <section class="hm-life">
+      <div class="hm-life__in">
+        <div class="hm-life__head">
+          <p class="hm-eyebrow hm-eyebrow--ocean">Lifestyle</p>
+          <h2 class="hm-life__t">海 — 街 — 日常</h2>
+        </div>
+        <div class="hm-life__grid">
+          <figure>
+            <div><img src="assets/img/home/life-ocean.jpg" alt="" width="1200" height="1800" loading="lazy"></div>
+            <figcaption>Ocean</figcaption>
+          </figure>
+          <figure>
+            <div><img src="assets/img/home/life-city.jpg" alt="" width="1200" height="1800" loading="lazy"></div>
+            <figcaption>City</figcaption>
+          </figure>
+          <figure>
+            <div><img src="assets/img/home/life-everyday.jpg" alt="" width="1200" height="1800" loading="lazy"></div>
+            <figcaption>Everyday</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="concept" id="concept">
-      <div class="concept__h reveal">CALIFORNIA SPIRIT, JAPANESE CRAFT.</div>
-      <div class="concept__sub reveal">西海岸の自由を、<br>日本の技術で。</div>
-      <div class="concept__body reveal"><p>カリフォルニアの自由な空気と日本の靴づくりを融合したフットウェアブランド</p></div>
-    </section>
-
-    <section class="col" id="collection">
-      <h2 class="col__h">COLLECTIONS</h2>
-      <p class="col__hint">TAP TO VIEW DETAILS</p>
-      <div class="col__grid">
-
-        <a class="card" href="products/malibu.html">
-          <div class="card__media"><img src="assets/img/products/malibu-06.webp" alt="MALIBU" loading="lazy" width="900" height="900"></div>
-          <div class="card__body">
-            <h3 class="card__t">MALIBU</h3>
-            <span class="card__rule"></span>
-            <p class="card__d">LOAFER.<br>Classic. Refined. Effortless.</p>
-            <p class="card__more">VIEW DETAILS</p>
-          </div>
-        </a>
-
-        <a class="card" href="products/venice.html">
-          <div class="card__media"><img src="assets/img/products/venice-06.webp" alt="VENICE" loading="lazy" width="900" height="900"></div>
-          <div class="card__body">
-            <h3 class="card__t">VENICE</h3>
-            <span class="card__rule"></span>
-            <p class="card__d">MOCCASIN.<br>Relaxed. Crafted. Free.</p>
-            <p class="card__more">VIEW DETAILS</p>
-          </div>
-        </a>
-
-        <a class="card" href="products/rincon.html">
-          <div class="card__media"><img src="assets/img/products/rincon-06.webp" alt="RINCON" loading="lazy" width="900" height="900"></div>
-          <div class="card__body">
-            <h3 class="card__t">RINCON</h3>
-            <span class="card__rule"></span>
-            <p class="card__d">BIT LOAFER.<br>Modern. Elegant. Distinctive.</p>
-            <p class="card__more">VIEW DETAILS</p>
-          </div>
-        </a>
-
+    <!-- ⑥ Order / Shop -->
+    <section class="hm-order">
+      <div class="hm-order__in">
+        <div class="hm-order__foot">
+          <img class="hm-wave" src="assets/img/home/wave.png" alt="">
+          <p>Malvia Footwear</p>
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer id="site-footer"></footer>
 
   <script src="assets/js/layout.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>

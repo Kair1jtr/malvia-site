@@ -6,9 +6,11 @@
 
 ```
 site/
-├── index.html              ← ホーム（ヒーロー／コンセプト／COLLECTIONS）
+├── index.html              ← ホーム（ヒーロー／ステートメント／COLLECTIONS／THE CRAFT／Lifestyle）
 ├── about.html              ← ABOUT（Moccasin / Material / Sole / Made in Japan）
 ├── company.html            ← COMPANY（会社概要）
+├── order.html              ← ORDER（モデル→素材・カラー・ソール・サイズを選ぶ）
+│                              order.html?model=malibu で、そのモデルから始まります
 ├── products/
 │   ├── malibu.html         ← 商品紹介ページ（ヒーロー／スライダー／スペック）
 │   ├── venice.html
@@ -16,11 +18,17 @@ site/
 ├── .nojekyll               ← GitHub Pages 用（消さないでください）
 └── assets/
     ├── css/style.css       ← 全ページ共通のCSS
+    ├── css/home.css        ← ホーム専用のCSS
     ├── css/product.css     ← 商品ページ専用のCSS
-    ├── js/layout.js        ← 共通ヘッダー／フッターを差し込むJS
+    ├── js/layout.js        ← 共通ヘッダー／フッター＋ページ表示エフェクト
+    ├── js/home.js          ← ホームのヒーロー写真の切り替え
     ├── js/product.js       ← 商品ページのヒーロー切替＋スライダー
-    ├── img/                ← ヒーロー・ロゴ・COMPANY用の写真
-    └── img/products/       ← 商品写真（malibu / venice / rincon 各9点）
+    ├── css/order.css       ← ORDERページのCSS
+    ├── js/order.js         ← ORDERページの中身（価格・サイズ・写真の設定もここ）
+    ├── img/                ← ロゴ・COMPANY用の写真
+    ├── img/home/           ← ホームの写真
+    ├── img/products/       ← 商品写真（malibu / venice / rincon 各9点）
+    └── img/order/          ← ORDERの写真（ヒーロー4枚＋ モデル-ソール ごとのフォルダ）
 ```
 
 ## 共通パーツのしくみ（重要）
@@ -68,6 +76,33 @@ var MENU = [
 ```
 
 新しいページを作るときは `company.html` をコピーして、中身を変えるのが一番簡単です。
+
+---
+
+## ページ表示エフェクト
+
+| いつ | エフェクト |
+| --- | --- |
+| サイトを最初に開いたとき（現在オフ） | **波** — ロゴが浮かび上がり、波が引いてページが現れる |
+| サイト内のリンクでページを移動したとき | **潮** — 波が下から満ちて画面を覆い、波のマークと行き先が浮かぶ → 次のページで上へ引いていく |
+
+どちらも `assets/js/layout.js` に入っているので、ページ側に何か書く必要はありません。
+設定は `layout.js` の `var FX = {` の部分です。
+
+```js
+var FX = {
+  intro: false,       // true にすると「波」をオン
+  transition: true,   // false にすると「潮」をオフ
+  introHold: 1800,    // 波が引くまで、ロゴを見せる時間（ミリ秒）
+  navy: '#062643',
+  gold: '#C9A96A'
+};
+```
+
+- **「波」をもう一度見たいとき**：URL の最後に `?intro` を付けて開く（例 `index.html?intro`）。新しいタブで開いても再生されます
+- 波の途中でクリック・キー操作・スクロールをすると、すぐに波が引きます
+- Instagram・メール・電話のリンク、同じページ内の移動にはエフェクトは付きません
+- OS の「アニメーションを減らす」設定がオンの人には、エフェクトは出ません
 
 ---
 
@@ -149,6 +184,7 @@ PCを使えないときはこちら。
 | 画像が出ない | `assets/img/products/` の中身が上がっていない（ファイル名の大文字小文字も区別されます） |
 | ヘッダーが出ない | ページに `<script src="…/assets/js/layout.js"></script>` が無い、または `assets/js/layout.js` が上がっていない |
 | 商品ページの画像が動かない | `<script src="../assets/js/product.js"></script>` が無い |
+| 開くと紺色の画面が2〜3秒続く | `layout.js` が読み込めていない（`<script src="…/assets/js/layout.js">` のパスを確認） |
 
 ### 注意
 
@@ -163,9 +199,11 @@ PCを使えないときはこちら。
 | --- | --- | --- |
 | ヘッダー／フッターのメニュー | `assets/js/layout.js` | `var MENU = [` |
 | フッターの紹介文・Instagram | `assets/js/layout.js` | `TAGLINE` / `INSTAGRAM` |
-| ホームのキャッチコピー | `index.html` | `class="hero__msg"` |
-| ホームのコンセプト文 | `index.html` | `class="concept__body"` |
-| ホームの商品カード（名前・説明・リンク先） | `index.html` | `class="card"` |
+| ページ表示エフェクト（波・潮） | `assets/js/layout.js` | `var FX = {` |
+| ホームのヒーロー写真 | `index.html` | `class="hm-hero__bg"`（増やすときは同じブロックを足す） |
+| ホームのステートメント | `index.html` | `class="hm-say"` |
+| THE CRAFT の写真枠（現在は空） | `index.html` | `class="hm-ph"` を `<img src="…" alt="">` に置き換え |
+| ホームの商品カード（名前・説明・リンク先） | `index.html` | `class="mv-card"` |
 | ABOUT の4項目 | `about.html` | `01` 〜 `04` の `MALVIA STANDARD` |
 | ABOUT の写真枠（現在は空） | `about.html` | `background:#F4EDE1` の `<div>` |
 | 会社概要の表 | `company.html` | `<dl` の中の `<dt>` / `<dd>` |
@@ -193,3 +231,10 @@ PCを使えないときはこちら。
 
 商品ページは `<main class="pr" style="--navy:…; --accent:…">` の CSS 変数で配色を切り替えています。
 色を変えたいときはこの1行だけ編集すれば、そのページ全体に反映されます。
+
+
+## ORDER への導線
+
+- メニュー（ヘッダー・フッター）の **ORDER** … `assets/js/layout.js` の `MENU` で管理
+- 商品ページ下の **ORDER バー** … 画面下にずっと表示。押すとそのモデルの注文画面へ（`order.html?model=○○`）
+  価格の表示は `layout.js` の `PRICE`、見た目は `product.css` の `.ob`

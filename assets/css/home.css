@@ -1,0 +1,127 @@
+/* ============================================================
+   MALVIA — ホーム
+   ヒーロー → ブランド → 靴 → ものづくり → 海と街 → 購入
+   色と書体は MALVIA Design System に準拠
+   ============================================================ */
+.hm{
+  --ink:#16262E;
+  --ink-900:#0F1D24;
+  --sand:#FFFFFF;
+  --sand-50:#F7F7F7;
+  --amber:#E8963A;
+  --gold:#F6C667;
+  --ocean:#2C6B7A;
+  --on-sand:#3E4C53;
+  --hair:#E4E6E7;
+  --line-on-ink:rgba(255,255,255,.20);
+  --brand:'Times New Roman',Times,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+  --display:'Times New Roman',Times,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:'Times New Roman',Times,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+  background:var(--sand);
+  color:var(--on-sand);
+  font-family:var(--sans);
+  font-weight:300;
+}
+.hm h1,.hm h2,.hm h3{margin:0;font-weight:400}
+.hm-eyebrow{margin:0;font-family:var(--brand);font-size:11px;font-weight:400;letter-spacing:.42em;text-transform:uppercase;color:var(--amber)}
+.hm-eyebrow--ocean{color:var(--ocean)}
+.hm-eyebrow--onink{color:var(--gold)}
+.hm-wave{display:block;width:74px;height:auto;opacity:.9}
+
+/* 写真がまだ無い場所の枠。<img> に差し替えるだけで使えます */
+.hm-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sand-50);border:1px solid var(--hair)}
+.hm-ph span{font-family:var(--brand);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#8A9399;text-align:center;padding:16px;line-height:2}
+
+/* ---------- ① ファーストビュー ---------- */
+.hm-hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#fff}
+.hm-hero__bg{position:absolute;inset:0;opacity:0;transition:opacity 1600ms cubic-bezier(.22,1,.36,1)}
+.hm-hero__bg.is-on{opacity:1}
+.hm-hero__bg img{width:100%;height:100%!important;object-fit:cover;display:block}
+.hm-hero__bg::after{content:'';position:absolute;inset:0;background:radial-gradient(64% 50% at 50% 50%,rgba(255,255,255,.86) 0%,rgba(255,255,255,.52) 46%,rgba(255,255,255,.12) 78%,rgba(255,255,255,0) 100%)}
+.hm-hero__veil{display:none}
+.hm-hero__in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,28px);padding:clamp(24px,5vw,56px);text-align:center;pointer-events:none}
+.hm-hero__mark{font-family:var(--brand);font-size:clamp(40px,9vw,112px);line-height:1;letter-spacing:.26em;color:var(--ink);padding-left:.26em;text-shadow:0 0 34px rgba(255,255,255,.95),0 0 12px rgba(255,255,255,.9)}
+.hm-hero__logo{display:block;width:min(74vw,620px);height:auto;filter:drop-shadow(0 0 26px rgba(255,255,255,.95)) drop-shadow(0 0 10px rgba(255,255,255,.9))}
+.hm-hero__t{font-family:var(--display);font-size:clamp(15px,2.2vw,26px);line-height:1.9;letter-spacing:.24em;color:var(--ink);text-shadow:0 0 22px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}
+.hm-hero__cue{position:absolute;left:50%;bottom:34px;width:1px;height:46px;background:var(--ink);opacity:.5;animation:hmCue 2.4s ease-in-out infinite}
+@keyframes hmCue{0%,100%{transform:translateX(-50%) scaleY(.25);opacity:.4}50%{transform:translateX(-50%) scaleY(1);opacity:1}}
+
+/* ---------- ② MALVIAとは（紺地のステートメント） ---------- */
+.hm-say{background:#0D2740;padding:clamp(48px,6vw,76px) clamp(20px,5vw,56px);text-align:center}
+.hm-say__in{max-width:1040px;margin:0 auto}
+.hm-say__en{margin:0;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(20px,3.2vw,40px);line-height:1.2;letter-spacing:.01em;color:#fff}
+.hm-say__jp{margin:clamp(20px,2.6vw,32px) 0 0;font-family:var(--display);font-size:clamp(19px,2.6vw,34px);line-height:1.7;letter-spacing:.14em;color:#fff}
+.hm-say__tx{margin:clamp(20px,2.6vw,32px) 0 0;font-size:clamp(11px,1.1vw,14px);line-height:1.9;letter-spacing:.1em;color:rgba(255,255,255,.72)}
+.hm-say__link{display:inline-block;margin-top:clamp(22px,2.6vw,32px);padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.34);font-family:var(--brand);font-size:11px;letter-spacing:.3em;text-decoration:none;color:#fff;transition:color .26s ease,border-color .26s ease}
+.hm-say__link:hover{color:var(--gold);border-color:var(--gold)}
+.hm-about{padding:clamp(80px,11vw,150px) clamp(20px,5vw,56px)}
+.hm-about__in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(44px,6vw,96px);align-items:center}
+.hm-about__media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sand-50)}
+.hm-about__media img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-about__t{margin:32px 0 0;font-family:var(--display);font-size:clamp(22px,3vw,40px);line-height:1.8;letter-spacing:.08em;color:var(--ink)}
+.hm-about__facts{margin:38px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px)}
+.hm-about__lead{margin:30px 0 0;max-width:30em;font-size:15px;line-height:2.1;letter-spacing:.04em;color:var(--on-sand)}
+.hm-about__facts li{display:flex;flex-direction:column;gap:8px}
+.hm-about__facts b{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1;color:var(--amber)}
+.hm-about__facts span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--on-sand);opacity:.65}
+.hm-link{display:inline-block;margin-top:40px;padding-bottom:8px;border-bottom:1px solid var(--hair);font-family:var(--brand);font-size:11px;letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:color .26s ease,border-color .26s ease}
+.hm-link:hover{color:var(--amber);border-color:var(--amber)}
+
+/* ---------- ③ Collection（Shopify版のデザインをそのまま） ---------- */
+.mv-col{background:#fff;color:#062643;padding:clamp(72px,10vw,120px) clamp(20px,5vw,56px) clamp(88px,12vw,150px);border-top:1px solid #06264324;font-family:'Times New Roman',Times,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif}
+.mv-col__h{margin:0 0 64px;text-align:center;font-weight:400;font-size:clamp(32px,5vw,52px);letter-spacing:.04em;color:#062643}
+.mv-col__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px)}
+.mv-card{position:relative;min-width:0;aspect-ratio:1/1;display:flex;flex-direction:column;background:#fff;border:1px solid #06264324;cursor:pointer;padding:0;text-align:center;text-decoration:none;transition:border-color .26s ease,box-shadow .26s ease}
+.mv-card:hover{border-color:rgba(6,38,67,.42);box-shadow:0 10px 34px rgba(6,38,67,.09)}
+.mv-card,.mv-card *{color:#062643;-webkit-text-fill-color:currentColor;-webkit-tap-highlight-color:transparent}
+.mv-card__media{position:relative;flex:1;min-height:0;margin:22px 22px 0}
+.mv-card__media img{width:100%;height:100%!important;object-fit:contain}
+.mv-card__body{padding:14px 26px 30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.mv-card__t{margin:0;font-weight:400;font-size:clamp(24px,2.4vw,32px);letter-spacing:.05em;color:#062643;-webkit-text-fill-color:#062643}
+.mv-card__rule{display:block;width:38px;height:1px;background:#062643}
+.mv-card__d,.mv-card__d *{margin:0;font-size:13px;line-height:1.8;letter-spacing:.06em;color:#062643;text-decoration:none}
+.mv-col__hint{margin:36px 0 0;text-align:center;font-size:12px;letter-spacing:.26em;opacity:.45}
+@media (max-width:719px){.mv-col__grid{grid-template-columns:1fr}}
+
+/* ---------- ④ The Craft（COLLECTIONSと同じカード仕立て） ---------- */
+.hm-craft{background:#fff;color:#062643;min-height:100vh;display:flex;align-items:center;padding:clamp(72px,10vw,120px) clamp(20px,5vw,56px) clamp(80px,11vw,140px);border-top:1px solid #06264324;font-family:'Times New Roman',Times,'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif}
+.hm-craft__in{max-width:1180px;margin:0 auto;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hm-craft__t{margin:0 0 clamp(44px,6vw,64px);font-weight:400;font-size:clamp(32px,5vw,52px);letter-spacing:.04em;color:#062643}
+.hm-craft__grid{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.hm-craft__item{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #06264324;transition:border-color .26s ease,box-shadow .26s ease}
+.hm-craft__item:hover{border-color:rgba(6,38,67,.42);box-shadow:0 10px 34px rgba(6,38,67,.09)}
+.hm-craft__media{position:relative;flex:1;min-height:0;aspect-ratio:3/4;margin:18px 18px 0;overflow:hidden}
+.hm-craft__media img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-craft__body{padding:16px 20px 26px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hm-craft__it{margin:0;font-weight:400;font-size:clamp(15px,1.7vw,21px);letter-spacing:.06em;color:#062643}
+.hm-craft__rule{display:block;width:30px;height:1px;background:#062643}
+.hm-craft__cap{margin:0;font-size:12px;line-height:1.8;letter-spacing:.06em;color:#062643}
+@media (max-width:899px){
+  .hm-craft{min-height:0}
+  .hm-craft__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:539px){.hm-craft__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hm-btn{display:inline-block;margin-top:clamp(40px,5vw,60px);padding:16px 34px;border:1px solid #06264338;font-family:'Times New Roman',Times,serif;font-size:12px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:#062643;transition:background .26s ease,color .26s ease,border-color .26s ease}
+.hm-btn:hover{background:#062643;border-color:#062643;color:#fff}
+
+/* ---------- ⑤ Lifestyle ---------- */
+.hm-life{padding:clamp(80px,11vw,140px) clamp(20px,5vw,56px)}
+.hm-life__in{max-width:1180px;margin:0 auto}
+.hm-life__head{text-align:center}
+.hm-life__t{margin:28px 0 0;font-family:var(--display);font-size:clamp(22px,3vw,42px);line-height:1.7;letter-spacing:.2em;color:var(--ink)}
+.hm-life__grid{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(16px,2vw,28px)}
+.hm-life__grid figure{margin:0}
+.hm-life__grid div{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand-50)}
+.hm-life__grid img{width:100%;height:100%!important;object-fit:cover;display:block}
+.hm-life__grid figcaption{margin-top:16px;font-family:var(--brand);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--on-sand);opacity:.6}
+
+/* ---------- ⑥ Order / Shop ---------- */
+.hm-order{padding:0 clamp(20px,5vw,56px) clamp(80px,11vw,140px)}
+.hm-order__in{max-width:1180px;margin:0 auto;border-top:1px solid var(--hair)}
+.hm-order__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.hm-order__grid a{display:flex;flex-direction:column;gap:14px;padding:clamp(34px,4.6vw,56px) clamp(0px,2vw,28px);border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);transition:background .3s ease}
+.hm-order__grid a:hover{background:var(--sand-50);color:var(--ink)}
+.hm-order__grid b{font-family:var(--brand);font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.hm-order__grid span{font-size:13px;letter-spacing:.08em;color:var(--on-sand);opacity:.7}
+.hm-order__foot{padding-top:clamp(48px,6vw,72px);display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.hm-order__foot p{margin:0;font-family:var(--brand);font-size:clamp(15px,2vw,22px);letter-spacing:.34em;text-transform:uppercase;color:var(--ink);padding-left:.34em}
