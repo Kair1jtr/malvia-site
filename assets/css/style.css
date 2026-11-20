@@ -43,7 +43,8 @@ button{font-family:inherit}
 
 /* ---------- 共通フッター ---------- */
 .ft{padding:clamp(64px,9vw,96px) clamp(20px,5vw,56px) 64px;background:var(--navy-dark);color:var(--cream);border-top:1px solid rgba(251,247,240,.10);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(36px,4vw,56px)}
-.ft__brand{font-size:30px;letter-spacing:.22em;color:#fff}
+.ft__brand{display:block;width:clamp(170px,18vw,220px);aspect-ratio:1772/600;overflow:hidden;line-height:0}
+.ft__brand img{display:block;width:135.4%;max-width:none;height:auto;margin:-7.7% 0 0 -16.9%}
 .ft__about{margin:24px 0 0;max-width:300px;font-size:15px;line-height:1.9;color:rgba(251,247,240,.66)}
 .ft__ig{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:11px 18px;border:1px solid rgba(251,247,240,.28);font-size:12px;letter-spacing:.24em;color:var(--cream);text-decoration:none;transition:color .26s ease,border-color .26s ease}
 .ft__ig:hover{color:#A8CBD3;border-color:rgba(168,203,212,.6)}

@@ -108,7 +108,7 @@
 
   var footerHtml = ''
     + '<div>'
-    +   '<div class="ft__brand">MALVIA</div>'
+    +   '<a class="ft__brand" href="' + root + 'index.html"><img src="' + root + 'assets/img/malvia-logo.png" alt="MALVIA FOOTWEAR JAPAN MADE"></a>'
     +   '<p class="ft__about">' + TAGLINE + '</p>'
     +   '<a class="ft__ig" href="' + INSTAGRAM + '" target="_blank" rel="noopener">'
     +     '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg>'
@@ -230,6 +230,7 @@
 
     if (reduced) ready();
     else if (FX.intro && (forceIntro || !read(KEY_INTRO))) intro();
+    else if (FX.transition && navLabel && navLabel.indexOf('dive|') === 0) diveIn(navLabel);
     else if (FX.transition && navLabel) enter(navLabel);
     else if (FX.transition) fade();
     else ready();
@@ -323,7 +324,43 @@
       if (!same) return;                                                                        // 外部サイト
       if (u.pathname === location.pathname && u.search === location.search && u.hash) return;  // 同じページ内
       e.preventDefault();
+      var sec = a.closest('[data-dive]');
+      if (sec && sec.querySelector('img')) return dive(sec, u.href, labelFor(u.pathname));
       leave(u.href, labelFor(u.pathname));
+    }
+
+    /* ----- 写真の中へ：HOMEの写真が画面いっぱいに広がり、そのまま次のページのヒーローへ溶け込む ----- */
+    function diveHtml(src, label) {
+      return '<div class="fx-dive__ph"><img alt="" src="' + src + '"></div>'
+        + '<div class="fx-dive__veil"></div>'
+        + '<div class="fx-dive__mark"><i></i><span>' + label + '</span></div>';
+    }
+    function dive(sec, url, label) {                          // 今のページ：写真が広がる
+      if (leaving) return;
+      leaving = true;
+      var src = sec.querySelector('img');
+      var b = sec.getBoundingClientRect();
+      var o = mount('fx-dive is-block', diveHtml(src.currentSrc || src.src, label));
+      var ph = o.querySelector('.fx-dive__ph');
+      ph.style.cssText = 'top:' + b.top + 'px;left:' + b.left + 'px;width:' + b.width + 'px;height:' + b.height + 'px';
+      ph.firstChild.style.objectPosition = getComputedStyle(src).objectPosition;
+      sec.classList.add('is-diving');
+      save(KEY_NAV, 'dive|' + label + '|' + (src.currentSrc || src.src));
+      next(function () {
+        ph.style.cssText = 'top:0;left:0;width:100%;height:100%';
+        ph.firstChild.style.objectPosition = '50% 50%';
+        o.classList.add('is-open');
+      });
+      setTimeout(function () { location.href = url; }, 1250);
+    }
+    function diveIn(v) {                                      // 次のページ：同じ写真がヒーローへ溶け込む
+      var p = v.split('|');
+      var o = mount('fx-dive is-open is-block', diveHtml(p.slice(2).join('|'), p[1]));
+      o.querySelector('.fx-dive__ph').style.cssText = 'top:0;left:0;width:100%;height:100%';
+      ready();
+      later(o, 2200);
+      setTimeout(function () { o.classList.remove('is-block'); }, 400);
+      next(function () { o.classList.add('is-gone'); });
     }
 
     /* ----- 再読み込みなど：さっと明るくなるだけ ----- */
@@ -375,6 +412,25 @@
         + '.fx-tide__mark span{display:block;padding-left:.5em;font:400 12px/1 "Times New Roman",Times,serif;letter-spacing:.5em;color:#FBF7F0}'
         + '.fx-tide.is-closed .fx-tide__mark{opacity:1;transform:translate(-50%,-50%)}'
         + '.fx-tide.is-gone .fx-tide__mark{opacity:0;transform:translate(-50%,calc(-50% - 18px));transition:opacity 340ms ease,transform 700ms ' + OUT + '}'
+        /* 写真の中へ */
+        + '.fx-dive::before{content:"";position:absolute;inset:0;background:#0B161B;opacity:0;transition:opacity 700ms ease}'
+        + '.fx-dive.is-open::before{opacity:1}'
+        + '.fx-dive__ph{position:absolute;overflow:hidden;background:#0B161B;transition:top 1050ms cubic-bezier(.76,0,.24,1),left 1050ms cubic-bezier(.76,0,.24,1),width 1050ms cubic-bezier(.76,0,.24,1),height 1050ms cubic-bezier(.76,0,.24,1)}'
+        + '.fx-dive__ph img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1);transition:transform 1700ms ' + OUT + ',object-position 1050ms cubic-bezier(.76,0,.24,1)}'
+        + '.fx-dive.is-open .fx-dive__ph img{transform:scale(1.06)}'
+        + '.fx-dive__veil{position:absolute;inset:0;background:rgba(7,30,48,.36);opacity:0;transition:opacity 800ms ease 300ms}'
+        + '.fx-dive.is-open .fx-dive__veil{opacity:1}'
+        + '.fx-dive__mark{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;transform:translate(-50%,-50%);transition:opacity 600ms ease 520ms}'
+        + '.fx-dive__mark i{display:block;width:60px;height:1px;background:' + G + ';transform:scaleX(0);transition:transform 900ms cubic-bezier(.65,0,.35,1) 600ms}'
+        + '.fx-dive__mark span{display:block;padding-left:.2em;font:400 13px/1 "Times New Roman",Times,serif;letter-spacing:.2em;color:#FBF7F0;white-space:nowrap;transition:letter-spacing 1500ms ' + OUT + ' 480ms,padding 1500ms ' + OUT + ' 480ms}'
+        + '.fx-dive.is-open .fx-dive__mark{opacity:1}'
+        + '.fx-dive.is-open .fx-dive__mark i{transform:scaleX(1)}'
+        + '.fx-dive.is-open .fx-dive__mark span{letter-spacing:.6em;padding-left:.6em}'
+        + '.fx-dive.is-gone{opacity:0;transition:opacity 1200ms ease 260ms}'
+        + '.fx-dive.is-gone .fx-dive__ph img{transform:scale(1);transition:transform 1800ms ' + OUT + '}'
+        + '.fx-dive.is-gone .fx-dive__mark{opacity:0;transform:translate(-50%,calc(-50% - 18px));transition:opacity 420ms ease,transform 800ms ' + OUT + '}'
+        + '[data-dive]>*:not(img){transition:opacity 380ms ease}'
+        + '[data-dive].is-diving>*:not(img){opacity:0}'
         /* フェード */
         + '.fx-fade{background:' + N + ';transition:opacity 500ms ease}'
         + '.fx-fade.is-out{opacity:0}';

@@ -32,6 +32,7 @@
 
 /* ---------- Step 01 モデル ---------- */
 .od-models{padding-top:clamp(44px,7vw,72px);padding-bottom:clamp(56px,9vw,96px)}
+.od-models>.od-cap,.od-models>.od-h2{text-align:center}
 .od-h2{margin:14px 0 40px;font-family:'Cormorant Garamond','Noto Serif JP',serif;font-weight:300;font-size:clamp(28px,4.4vw,40px);line-height:1.2;color:var(--ink)}
 .od-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:clamp(16px,2.4vw,28px)}
 .od-card{display:block;width:100%;padding:0;background:#fff;border:1px solid var(--hair);border-radius:14px;overflow:hidden;cursor:pointer;text-align:center;box-shadow:0 1px 2px rgba(15,29,36,.05);transition:border-color 400ms ease,box-shadow 400ms ease}

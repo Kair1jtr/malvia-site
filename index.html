@@ -32,13 +32,35 @@
       <div class="hm-hero__cue"></div>
     </section>
 
-    <!-- ② MALVIAとは -->
-    <section class="hm-say">
-      <div class="hm-say__in">
-        <h2 class="hm-say__en">CALIFORNIA SPIRIT, JAPANESE CRAFT.</h2>
-        <p class="hm-say__jp">西海岸の自由を、<br>日本の技術で。</p>
-        <p class="hm-say__tx">カリフォルニアの自由な空気と日本の靴づくりを融合したフットウェアブランド</p>
-        <a class="hm-say__link" href="about.html">私たちについて</a>
+
+    <!-- ② News（スライド。記事を増やすときは hm-news__slide を1行コピーして、写真・飛び先・data-○○ を書き換えるだけ） -->
+    <section class="hm-news" data-news>
+      <h2 class="hm-news__h">News</h2>
+      <div class="hm-news__stage">
+        <div class="hm-news__track">
+          <a class="hm-news__slide" href="order.html" data-cat="New Arrival" data-title="MALIBU・VENICE・RINCON 受注を開始しました" data-date="Nov 13.2026"><img src="assets/img/products/malibu-02.jpeg" alt="" style="object-position:66% 70%"></a>
+          <a class="hm-news__slide" href="company.html" data-cat="Journal" data-title="一足ずつ、手で縫う。モカシン縫いの現場から" data-date="Nov 10.2026"><img src="assets/img/company-pillar-1.jpg" alt="" style="object-position:62% 50%"></a>
+          <a class="hm-news__slide" href="about.html" data-cat="Information" data-title="公式サイトをリニューアルしました" data-date="Nov 01.2026"><img src="assets/img/home/hero-2.jpg" alt="" style="object-position:50% 60%"></a>
+        </div>
+      </div>
+      <div class="hm-news__cap">
+        <button type="button" class="hm-news__arr hm-news__arr--prev" data-news-prev aria-label="前のニュース"></button>
+        <div class="hm-news__txt" aria-live="polite">
+          <h3 class="hm-news__t"></h3>
+          <p class="hm-news__date"></p>
+        </div>
+        <button type="button" class="hm-news__arr hm-news__arr--next" data-news-next aria-label="次のニュース"></button>
+      </div>
+    </section>
+
+    <!-- ④-2 Company への導入（写真は COMPANY のヒーローと同じ） -->
+    <section class="hm-abt hm-abt--co" data-dive>
+      <img class="hm-abt__bg" src="assets/img/company-hero.png" alt="" loading="lazy">
+      <div class="hm-abt__in">
+        <p class="hm-abt__eb">Company</p>
+        <h2 class="hm-abt__t">日本で作り、<br>日本から世界へ。</h2>
+        <p class="hm-abt__tx">MALVIA — 確かなものづくりから生まれる、自由な一足。</p>
+        <a class="hm-abt__link" href="company.html">会社について</a>
       </div>
     </section>
 
@@ -78,50 +100,14 @@
       <p class="mv-col__hint">TAP TO VIEW DETAILS</p>
     </section>
 
-    <!-- ④ The Craft -->
-    <section class="hm-craft">
-      <div class="hm-craft__in">
-        <h2 class="hm-craft__t">THE CRAFT</h2>
-        <div class="hm-craft__grid">
-
-          <div class="hm-craft__item">
-            <div class="hm-craft__media"><div class="hm-ph"><span>モカシン縫い</span></div></div>
-            <div class="hm-craft__body">
-              <h3 class="hm-craft__it">MOCCASIN</h3>
-              <span class="hm-craft__rule"></span>
-              <p class="hm-craft__cap">足を包む。</p>
-            </div>
-          </div>
-
-          <div class="hm-craft__item">
-            <div class="hm-craft__media"><div class="hm-ph"><span>革</span></div></div>
-            <div class="hm-craft__body">
-              <h3 class="hm-craft__it">LEATHER</h3>
-              <span class="hm-craft__rule"></span>
-              <p class="hm-craft__cap">育っていく。</p>
-            </div>
-          </div>
-
-          <div class="hm-craft__item">
-            <div class="hm-craft__media"><div class="hm-ph"><span>ソール</span></div></div>
-            <div class="hm-craft__body">
-              <h3 class="hm-craft__it">SOLE</h3>
-              <span class="hm-craft__rule"></span>
-              <p class="hm-craft__cap">張り替えられる。</p>
-            </div>
-          </div>
-
-          <div class="hm-craft__item">
-            <div class="hm-craft__media"><div class="hm-ph"><span>工房</span></div></div>
-            <div class="hm-craft__body">
-              <h3 class="hm-craft__it">JAPAN</h3>
-              <span class="hm-craft__rule"></span>
-              <p class="hm-craft__cap">職人の手で。</p>
-            </div>
-          </div>
-
-        </div>
-        <a class="hm-btn" href="about.html">Discover the craft</a>
+    <!-- ④ About への導入（写真は ABOUT のヒーローと同じ） -->
+    <section class="hm-abt" data-dive>
+      <img class="hm-abt__bg" src="assets/img/about-hero.jpg" alt="" loading="lazy">
+      <div class="hm-abt__in">
+        <p class="hm-abt__eb">About · Concepts</p>
+        <h2 class="hm-abt__t">波と歩く、日本の革靴</h2>
+        <p class="hm-abt__tx">素材、製法、木型、見えない内側まで。<br>MALVIAが一足に込める、9つのこと。</p>
+        <a class="hm-abt__link" href="about.html">MALVIAについて</a>
       </div>
     </section>
 
@@ -145,16 +131,6 @@
             <div><img src="assets/img/home/life-everyday.jpg" alt="" width="1200" height="1800" loading="lazy"></div>
             <figcaption>Everyday</figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ⑥ Order / Shop -->
-    <section class="hm-order">
-      <div class="hm-order__in">
-        <div class="hm-order__foot">
-          <img class="hm-wave" src="assets/img/home/wave.png" alt="">
-          <p>Malvia Footwear</p>
         </div>
       </div>
     </section>
